@@ -40,7 +40,7 @@ public class SalvationController {
     
     @GetMapping("/christLife")
     public String christLife() {
-    	System.out.println("christLife load ok..");
+    	System.out.println("christLife load ok...");
     
     	return "/christLife";
     }
