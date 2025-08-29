@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${topic.title} + ' - 구원의 은혜'">구원의 은혜</title>
+    <link href="/webjars/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container-fluid p-0">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4 p-0">
+                <!-- Header -->
+                <div class="bg-gradient text-white p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h1 class="h4 mb-0">구원의 은혜</h1>
+                        <span class="fs-4">✝️</span>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="p-4">
+                    <!-- Back Button -->
+                    <a href="/" class="text-primary text-decoration-none mb-4 d-block">
+                        ‹ 돌아가기
+                    </a>
+
+                    <!-- Topic Content -->
+                    <div class="card">
+                        <div class="card-body">
+                            <!-- Topic Header -->
+                            <div class="d-flex align-items-center mb-4">
+                                <span class="fs-4 text-primary me-3" th:text="${topic.icon}"></span>
+                                <h2 class="h4 text-dark mb-0" th:text="${topic.title}"></h2>
+                            </div>
+
+                            <!-- Bible Verse -->
+                            <div class="bg-primary bg-opacity-10 p-4 rounded mb-4">
+                                <p class="text-primary fw-medium fst-italic mb-0" th:text="${topic.verse}"></p>
+                            </div>
+
+                            <!-- Explanation -->
+                            <div class="mb-4">
+                                <p class="text-dark lh-lg" th:text="${topic.explanation}"></p>
+                            </div>
+
+                            <!-- Key Points -->
+                            <div>
+                                <h3 class="h6 fw-bold text-dark mb-3">핵심 포인트</h3>
+                                <div th:each="point : ${topic.points}" class="d-flex align-items-start mb-2">
+                                    <div class="bg-primary rounded-circle me-3 mt-2" style="width: 8px; height: 8px;"></div>
+                                    <p class="text-dark mb-0" th:text="${point}"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Navigation -->
+                <div class="fixed-bottom bg-white border-top">
+                    <div class="container-fluid">
+                        <div class="row text-center py-2">
+                            <div class="col">
+                                <a href="/" class="text-muted text-decoration-none">
+                                    <div class="small">🏠</div>
+                                    <div class="small">홈</div>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a href="/" class="text-primary text-decoration-none">
+                                    <div class="small">📚</div>
+                                    <div class="small">학습</div>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a href="/prayer" class="text-muted text-decoration-none">
+                                    <div class="small">💬</div>
+                                    <div class="small">기도</div>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a href="#" class="text-muted text-decoration-none">
+                                    <div class="small">⚙️</div>
+                                    <div class="small">설정</div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/webjars/jquery/3.7.0/jquery.min.js"></script>
+    <script src="/webjars/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
